@@ -54,7 +54,7 @@ export function Lazer() {
         <div className="carrossel" aria-roledescription="carrossel" aria-label="Fotos do lazer">
           <div ref={trilho} className="carrossel__trilho" tabIndex={0} onKeyDown={(e) => { if (e.key === 'ArrowRight') ir(atual + 1); if (e.key === 'ArrowLeft') ir(atual - 1); }}>
             {LAZER_DESTAQUES.map((_, i) => (
-              <div key={i} data-i={i} className="carrossel__item" aria-label={`${i + 1} de ${LAZER_DESTAQUES.length}`}>
+              <div key={i} data-i={i} data-ativo={i === atual} className="carrossel__item" aria-label={`${i + 1} de ${LAZER_DESTAQUES.length}`}>
                 <Foto i={i} sizes="82vw" className="carrossel__foto" />
               </div>
             ))}

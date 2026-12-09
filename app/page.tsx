@@ -1,3 +1,4 @@
+import { Movimento } from '@/components/Movimento';
 import { Cabecalho } from '@/components/Cabecalho';
 import { Hero } from '@/components/Hero';
 import { Viver, Localizacao, Diferenciais, AindaDaTempo, Duvidas, Fechamento, Rodape } from '@/components/Secoes';
@@ -22,6 +23,7 @@ export default function Pagina() {
       </main>
       <Rodape />
       <BarraFixa />
+      <Movimento />
     </>
   );
 }
