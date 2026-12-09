@@ -1,0 +1,3 @@
+/** Prefixa caminhos de /public com o basePath (GitHub Pages publica em subpasta). */
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+export const asset = (p: string) => `${BASE}${p}`;
