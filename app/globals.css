@@ -507,3 +507,62 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 1199px) { .header__nav { gap: 20px; } .header__barra { gap: 20px; } }
 @media (max-width: 767px) { .dif__nota { margin-top: 20px; } }
 @media (max-width: 374px) { .selo { font-size: 10px; letter-spacing: .06em; } .selo span { padding: 6px 9px; } }
+
+/* ===== Formulário mais aparente no celular ===== */
+.form__cab { display: none; }
+@media (max-width: 767px) {
+  .hero__foto { height: min(56svh, 470px); min-height: 380px; }
+  .hero__conteudo { margin-top: -176px; padding-bottom: 18px; gap: 12px; }
+  .hero__sub { font-size: 15px; line-height: 22px; }
+  .hero__cartao { margin-top: 0; }
+  .form { position: relative; border-top: 4px solid var(--laranja-500); padding-top: 18px; box-shadow: 0 24px 48px rgba(20, 8, 12, .42), 0 0 0 1px rgba(255, 255, 255, .06); }
+  .form__cab { display: block; margin-bottom: 14px; }
+  .form__titulo { font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -.01em; color: var(--vinho-700); }
+  .form__subtitulo { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--tinta-600); }
+  .form__envio .botao { box-shadow: 0 8px 20px rgba(247, 171, 89, .35); }
+}
+
+/* ===== Depoimento em vídeo ===== */
+.depo { background: var(--creme-100); }
+.depo__grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.depo__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.depo__video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--vinho-900); box-shadow: 0 30px 60px rgba(46, 26, 31, .22); }
+.depo__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.depo__capa { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: none; }
+.depo__capa img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-saida), filter .4s; }
+.depo__capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46, 26, 31, 0) 50%, rgba(46, 26, 31, .55)); }
+.depo__play { position: absolute; left: 50%; top: 50%; z-index: 1; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center; background: var(--sol-300); color: var(--vinho-900); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); transition: transform .4s var(--ease-mola); }
+.depo__play svg { margin-left: 4px; }
+.depo__play::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(254, 210, 122, .7); animation: pulso 2.4s var(--ease-saida) infinite; }
+.depo__legenda { position: absolute; left: 20px; bottom: 16px; z-index: 1; color: #fff; font-weight: 700; font-size: 15px; }
+.depo__capa:hover img { transform: scale(1.04); }
+.depo__capa:hover .depo__play { transform: scale(1.08); }
+.depo__capa:focus-visible { outline: 3px solid var(--sol-300); outline-offset: -3px; }
+@media (max-width: 1023px) { .depo__grade { grid-template-columns: minmax(0, 1fr); gap: 32px; } .depo__video { order: -1; } }
+@media (max-width: 767px) { .depo__video { margin-inline: calc(-1 * var(--gutter) + 12px); border-radius: 14px; } .depo__play { width: 64px; height: 64px; margin: -32px 0 0 -32px; } }
+
+/* ===== WhatsApp flutuante ===== */
+@keyframes pulso { 0% { transform: scale(.85); opacity: .9; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes balanca { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(-12deg); } 92% { transform: rotate(10deg); } 95% { transform: rotate(-6deg); } }
+@keyframes balao-entra { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.whats { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; transform: translateY(140%) scale(.6); opacity: 0; pointer-events: none; transition: transform .6s var(--ease-mola), opacity .3s, bottom .6s var(--ease-mola); }
+.whats[data-visivel="true"] { transform: none; opacity: 1; pointer-events: auto; }
+.whats__botao { position: relative; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #25d366; box-shadow: 0 10px 24px rgba(18, 140, 70, .45); transition: transform .35s var(--ease-mola), box-shadow .3s; }
+.whats__botao svg { position: relative; z-index: 1; animation: balanca 6s ease-in-out infinite 3s; }
+.whats__anel { position: absolute; inset: 0; border-radius: 50%; background: rgba(37, 211, 102, .45); animation: pulso 2.4s var(--ease-saida) infinite; }
+.whats__anel--2 { animation-delay: 1.2s; }
+.whats__botao:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgba(18, 140, 70, .5); }
+.whats__botao:active { transform: scale(.95); }
+.whats__botao:focus-visible { outline: 3px solid var(--vinho-700); outline-offset: 3px; }
+.whats__balao { position: relative; max-width: 240px; display: flex; gap: 8px; align-items: flex-start; padding: 12px 12px 12px 14px; border-radius: 14px 14px 4px 14px; background: #fff; color: var(--tinta-900); font-size: 14px; line-height: 19px; box-shadow: 0 12px 32px rgba(46, 26, 31, .2); animation: balao-entra .5s var(--ease-mola) both; }
+.whats__balao strong { display: block; color: var(--vinho-700); }
+.whats__balao button { flex: none; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--creme-100); color: var(--tinta-600); font-size: 16px; line-height: 1; cursor: pointer; }
+@media (max-width: 767px) {
+  .whats { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  html[data-barra="true"] .whats { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .whats__botao { width: 56px; height: 56px; }
+  .whats__balao { max-width: 220px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .whats__anel, .depo__play::before { display: none; } .whats__botao svg { animation: none; } }
+/* No celular o WhatsApp aparece junto com a barra fixa, nunca por cima do formulário do topo */
+@media (max-width: 767px) { html:not([data-barra="true"]) .whats { transform: translateY(140%) scale(.6); opacity: 0; pointer-events: none; } }

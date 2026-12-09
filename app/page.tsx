@@ -1,4 +1,6 @@
 import { Movimento } from '@/components/Movimento';
+import { Depoimento } from '@/components/Depoimento';
+import { WhatsAppFlutuante } from '@/components/WhatsAppFlutuante';
 import { Cabecalho } from '@/components/Cabecalho';
 import { Hero } from '@/components/Hero';
 import { Viver, Localizacao, Diferenciais, AindaDaTempo, Duvidas, Fechamento, Rodape } from '@/components/Secoes';
@@ -17,12 +19,14 @@ export default function Pagina() {
         <Plantas />
         <Lazer />
         <Diferenciais />
+        <Depoimento />
         <AindaDaTempo />
         <Duvidas />
         <Fechamento />
       </main>
       <Rodape />
       <BarraFixa />
+      <WhatsAppFlutuante />
       <Movimento />
     </>
   );

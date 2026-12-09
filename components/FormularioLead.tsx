@@ -149,6 +149,10 @@ export function FormularioLead() {
 
   return (
     <form ref={form} className="form" noValidate onSubmit={enviar} aria-busy={enviando} aria-label="Fale com um consultor da Engelux">
+      <div className="form__cab">
+        <p className="form__titulo">Fale com um consultor</p>
+        <p className="form__subtitulo">Receba plantas e valores ou agende sua visita.</p>
+      </div>
       {estado === 'falha' && (
         <p className="form__alerta" role="alert"><Alerta />Não foi possível enviar agora. Seus dados continuam aqui; tente de novo em instantes.</p>
       )}

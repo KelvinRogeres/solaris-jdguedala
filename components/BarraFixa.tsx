@@ -5,6 +5,7 @@ import { escolherInteresse } from './interesse';
 /** Mobile: aparece quando o formulário do hero sai da tela e some quando ele volta ou o teclado abre. */
 export function BarraFixa() {
   const [visivel, setVisivel] = useState(false);
+  useEffect(() => { document.documentElement.dataset.barra = String(visivel); }, [visivel]);
 
   useEffect(() => {
     const form = document.getElementById('cadastro');

@@ -34,9 +34,10 @@ O projeto sai como **site estático** (`output: 'export'` em `next.config.mjs`).
 | `BASE_PATH` | Subpasta onde o site fica. Vazio = raiz do domínio. No GitHub Pages é `/solaris-jdguedala`. Ex.: `BASE_PATH=/solaris-jdguedala npm run build` |
 | `NEXT_PUBLIC_LEAD_ENDPOINT` | URL que recebe o lead (CRM ou webhook). **Sem ela o formulário fica em modo demonstração:** valida, mostra sucesso e não envia nada. |
 | `NEXT_PUBLIC_GTM_ID` | Opcional. Carrega o Google Tag Manager. |
+| `NEXT_PUBLIC_WHATSAPP` | Número do WhatsApp do botão flutuante, só dígitos com DDI e DDD (ex.: `5511999999999`). **Sem ele, o botão leva ao formulário do topo.** |
 
 No GitHub Pages, essas variáveis vêm de *Settings › Secrets and variables › Actions › Variables*
-(`LEAD_ENDPOINT`, `GTM_ID`). O workflow está em `.github/workflows/deploy.yml`.
+(`LEAD_ENDPOINT`, `GTM_ID`, `WHATSAPP`). O workflow está em `.github/workflows/deploy.yml`.
 
 ### Envio do lead: decisão do dev
 
@@ -55,7 +56,7 @@ Se o CRM exigir token, o caminho é um intermediário no servidor. Duas opções
 
 Payload: `nome, telefone (só dígitos), email, interesse (informacoes | visita), origem, consentimento, empreendimento, utm{}`.
 
-Eventos no `dataLayer`: `form_start`, `submit_error {campo}`, `submit_success {interesse, origem}`.
+Eventos no `dataLayer`: `form_start`, `submit_error {campo}`, `submit_success {interesse, origem}`, `whatsapp_click {destino}`, `video_play {video}`.
 
 ## Estrutura
 
@@ -85,6 +86,8 @@ quebra quando houver `BASE_PATH`.
 - **Plantas**: abas 1/2 dorms e planta ampliada em `<dialog>`.
 - **Lazer**: mosaico no desktop; carrossel por arrasto com setas e contador no celular.
 - **Barra fixa (mobile)**: aparece quando o formulário sai da tela e some quando o teclado abre.
+- **WhatsApp flutuante** (`components/WhatsAppFlutuante.tsx`): acompanha a navegação, com anel pulsante e balão de convite uma vez por visita. No celular aparece junto com a barra fixa, acima dela.
+- **Depoimento** (`components/Depoimento.tsx`): vídeo do YouTube `rWWDL3mvnME`. Carrega só a capa; o player (youtube-nocookie) entra ao tocar.
 - **Totem do hero**: só aparece a partir de 1280 px, na emenda entre foto e texto. Abaixo disso, fica escondido.
 
 ## Animações
@@ -117,4 +120,5 @@ Tudo em CSS mais `components/Movimento.tsx`, sem bibliotecas:
 5. Plantas de 2 dormitórios para a aba 2.
 6. Abrangência do gerador de energia.
 7. Destino do lead (CRM), CORS e fila de atendimento.
+   Número de WhatsApp do botão flutuante (variável `NEXT_PUBLIC_WHATSAPP`) e se o atendimento por ali é direto ou passa por cadastro, como na página oficial.
 8. Retirar o `robots: noindex` de `app/layout.tsx` ao publicar no domínio oficial.

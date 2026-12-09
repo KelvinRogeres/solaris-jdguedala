@@ -11,7 +11,7 @@ const REVELAR = [
   '.sobretitulo', '.titulo-secao', '.texto-lead', '.viver__texto > p', '.circulos', '.circulo',
   '.loc__lista li', '.l4', '.abas', '.planta', '.plantas__dir > *', '.lazer__topo > *',
   '.mosaico', '.carrossel', '.lazer__lista', '.chips li', '.dif__item', '.dif__nota',
-  '.tempo__conteudo > *', '.faq__cab > *', '.faq__item', '.fecho__conteudo > *', '.rodape__colunas > *',
+  '.tempo__conteudo > *', '.depo__texto > *', '.depo__video', '.faq__cab > *', '.faq__item', '.fecho__conteudo > *', '.rodape__colunas > *',
 ].join(',');
 const IMAGENS = '.loc__mapa, .plantas__decorado, .planta__img';
 const PARALLAX: [string, number][] = [['.hero__foto img', 0.22], ['.tempo__foto img', 0.12], ['.fecho__fundo img', 0.18]];
