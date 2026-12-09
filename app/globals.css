@@ -130,8 +130,12 @@ h1, h2, h3, p { margin: 0; }
 .form__sucesso p { color: var(--tinta-600); font-size: 15px; }
 .form__sucesso-nota { grid-column: 1 / -1; margin-top: 14px; padding: 12px 14px; border-radius: 6px; background: var(--creme-100); font-size: 13px; }
 
+/* Entre 768 e 1279 o totem encosta à esquerda do texto, para nunca cobrir o título */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero__totem { left: auto; right: calc(100% - max(58.3%, calc(50% + 120px)) + 12px); width: 260px; height: 390px; top: 100px; }
+}
 @media (max-width: 1023px) {
-  .hero__totem { left: auto; right: 4%; width: 240px; height: 360px; top: 120px; }
+  .hero__totem { left: auto; right: calc(var(--gutter) + 400px + 16px); width: 220px; height: 330px; top: 110px; }
   .hero__conteudo { left: auto; right: var(--gutter); max-width: 400px; top: 64px; }
   .form__linha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .form__envio { grid-column: 1 / -1; padding-top: 4px; }
