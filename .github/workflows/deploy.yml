@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -30,6 +30,14 @@ jobs:
         if: ${{ env.FIGMA_TOKEN != '' }}
         continue-on-error: true
         run: npm run imagens
+      - name: Guardar as imagens no repositório (a página não depende mais do token)
+        if: ${{ env.FIGMA_TOKEN != '' }}
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images
+          git diff --cached --quiet || (git commit -m "Imagens do Figma atualizadas" && git push)
       - name: Build estático
         env:
           BASE_PATH: /${{ github.event.repository.name }}
