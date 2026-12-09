@@ -1,19 +1,11 @@
-'use client';
-import { useState } from 'react';
 import { BotaoInteresse } from './BotaoInteresse';
 import { Seta } from './Icones';
 
-/**
- * Depoimento em vídeo (YouTube). Carrega só a capa; o player entra ao tocar,
- * pelo domínio youtube-nocookie (sem cookies de rastreio antes do play).
- */
+/** Depoimento em vídeo: player do YouTube embutido (youtube-nocookie, carregamento preguiçoso). */
 const VIDEO = 'rWWDL3mvnME';
 const TITULO_VIDEO = 'Conquista do apartamento próprio aos 43 anos: conheça a história da nossa cliente no Solaris!';
 
 export function Depoimento() {
-  const [tocando, setTocando] = useState(false);
-  const [capa, setCapa] = useState(`https://i.ytimg.com/vi/${VIDEO}/maxresdefault.jpg`);
-
   return (
     <section className="secao depo" aria-labelledby="depo-titulo">
       <div className="container depo__grade">
@@ -27,28 +19,14 @@ export function Depoimento() {
         </div>
 
         <div className="depo__video">
-          {tocando ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-              title={TITULO_VIDEO}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
-            <button type="button" className="depo__capa" onClick={() => {
-              setTocando(true);
-              const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
-              (w.dataLayer ??= []).push({ event: 'video_play', video: VIDEO });
-            }} aria-label={`Assistir ao vídeo: ${TITULO_VIDEO}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={capa} alt="" loading="lazy" decoding="async"
-                onError={(e) => { if (capa.includes('maxres')) setCapa(`https://i.ytimg.com/vi/${VIDEO}/hqdefault.jpg`); else e.currentTarget.style.visibility = 'hidden'; }} />
-              <span className="depo__play" aria-hidden>
-                <svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
-              </span>
-              <span className="depo__legenda" aria-hidden>Assistir ao depoimento</span>
-            </button>
-          )}
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${VIDEO}?rel=0&modestbranding=1&playsinline=1`}
+            title={TITULO_VIDEO}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>

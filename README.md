@@ -56,7 +56,7 @@ Se o CRM exigir token, o caminho é um intermediário no servidor. Duas opções
 
 Payload: `nome, telefone (só dígitos), email, interesse (informacoes | visita), origem, consentimento, empreendimento, utm{}`.
 
-Eventos no `dataLayer`: `form_start`, `submit_error {campo}`, `submit_success {interesse, origem}`, `whatsapp_click {destino}`, `video_play {video}`.
+Eventos no `dataLayer`: `form_start`, `submit_error {campo}`, `submit_success {interesse, origem}`, `whatsapp_click {destino}`.
 
 ## Estrutura
 
@@ -87,7 +87,7 @@ quebra quando houver `BASE_PATH`.
 - **Lazer**: mosaico no desktop; carrossel por arrasto com setas e contador no celular.
 - **Barra fixa (mobile)**: aparece quando o formulário sai da tela e some quando o teclado abre.
 - **WhatsApp flutuante** (`components/WhatsAppFlutuante.tsx`): acompanha a navegação, com anel pulsante e balão de convite uma vez por visita. No celular aparece junto com a barra fixa, acima dela.
-- **Depoimento** (`components/Depoimento.tsx`): vídeo do YouTube `rWWDL3mvnME`. Carrega só a capa; o player (youtube-nocookie) entra ao tocar.
+- **Depoimento** (`components/Depoimento.tsx`): vídeo do YouTube `rWWDL3mvnME`. Player do YouTube embutido (youtube-nocookie, `loading="lazy"`).
 - **Totem do hero**: só aparece a partir de 1280 px, na emenda entre foto e texto. Abaixo disso, fica escondido.
 
 ## Animações
