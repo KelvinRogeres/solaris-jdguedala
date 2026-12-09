@@ -95,7 +95,7 @@ h1, h2, h3, p { margin: 0; }
 .hero { position: relative; background: var(--creme-50); padding-bottom: 56px; }
 .hero__visual { position: relative; height: 600px; background: var(--vinho-700); overflow: hidden; }
 .hero__foto { position: absolute; inset: 0 auto 0 0; width: 68%; }
-.hero__foto img { object-fit: cover; object-position: 40% center; }
+.hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% center; }
 .hero__diagonais { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__totem { position: absolute; left: 38.75%; top: 37px; width: 351px; height: 526px; }
 .hero__totem img { object-fit: contain; }
@@ -152,12 +152,12 @@ h1, h2, h3, p { margin: 0; }
   .hero { background: var(--vinho-700); padding-bottom: 28px; }
   .hero__visual { height: auto; background: none; overflow: visible; }
   .hero__foto { position: relative; width: 100%; height: min(72svh, 560px); min-height: 420px; overflow: hidden; }
-  .hero__foto img { object-position: 58% 30%; }
+  .hero__foto img { object-position: 50% 30%; }
   .hero__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46,26,31,.35) 0%, rgba(46,26,31,0) 22%, rgba(91,52,59,0) 42%, rgba(91,52,59,.72) 70%, var(--vinho-700) 100%); pointer-events: none; }
   .hero__diagonais { display: none; }
   .hero__conteudo { position: relative; z-index: 2; top: auto; left: auto; right: auto; max-width: none; margin-top: -188px; padding: 0 var(--gutter) 24px; gap: 14px; }
   .hero__conteudo::before { content: ""; width: 48px; height: 4px; border-radius: 2px; background: var(--laranja-500); order: 1; }
-  .selo { order: 0; font-size: 11px; }
+  .selo { order: 0; font-size: 11px; white-space: nowrap; }
   .selo span { padding: 7px 11px; }
   .hero__h1 { order: 2; font-size: clamp(32px, 9.2vw, 38px); line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; text-shadow: 0 2px 24px rgba(46,26,31,.35); }
   .hero__sub { order: 3; font-size: 16px; line-height: 24px; color: rgba(251,247,241,.88); }
@@ -506,3 +506,4 @@ h1, h2, h3, p { margin: 0; }
 .header__nav a { white-space: nowrap; }
 @media (max-width: 1199px) { .header__nav { gap: 20px; } .header__barra { gap: 20px; } }
 @media (max-width: 767px) { .dif__nota { margin-top: 20px; } }
+@media (max-width: 374px) { .selo { font-size: 10px; letter-spacing: .06em; } .selo span { padding: 6px 9px; } }

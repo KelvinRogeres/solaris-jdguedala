@@ -35,4 +35,12 @@ for (const [nome, { hash, largura }] of Object.entries(IMAGENS)) {
   const saida = await sharp(buf).resize({ width: largura, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
   await writeFile(`public/images/${nome}.webp`, saida);
   console.log(`✓ ${nome}.webp (${Math.round(saida.length / 1024)} KB)`);
+  if (nome === 'kv-pessoa') {
+    // Recorte em retrato da área da personagem: mais leve e mais nítido no celular
+    const meta = await sharp(saida).metadata();
+    const w = Math.round(meta.height * 0.78), left = Math.round((meta.width - w) * 0.58);
+    const leve = await sharp(saida).extract({ left, top: 0, width: w, height: meta.height }).webp({ quality: 78 }).toBuffer();
+    await writeFile('public/images/kv-pessoa-mobile.webp', leve);
+    console.log(`✓ kv-pessoa-mobile.webp (${Math.round(leve.length / 1024)} KB)`);
+  }
 }

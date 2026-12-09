@@ -41,10 +41,14 @@ export function Movimento() {
       pedido = 0;
       const vh = window.innerHeight;
       camadas.forEach(({ el, f }) => {
-        const caixa = el.parentElement!.getBoundingClientRect();
+        const moldura = el.closest('.hero__foto, .tempo__foto, .fecho__fundo') ?? el.parentElement!;
+        const caixa = moldura.getBoundingClientRect();
         if (caixa.bottom < -100 || caixa.top > vh + 100) return;
         const centro = caixa.top + caixa.height / 2 - vh / 2;
-        el.style.transform = `translate3d(0, ${(-centro * f).toFixed(1)}px, 0) scale(1.14)`;
+        // escala 1.14 sobra 7% em cima e embaixo: o deslocamento nunca passa disso
+        const limite = caixa.height * 0.065;
+        const y = Math.max(-limite, Math.min(limite, -centro * f));
+        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(1.14)`;
       });
     };
     const agendar = () => { if (!pedido) pedido = requestAnimationFrame(pintar); };
