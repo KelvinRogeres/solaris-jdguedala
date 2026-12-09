@@ -20,11 +20,11 @@ const IMAGENS = {
   'gourmet': { hash: '0e12e71b2706cf8c2e2556f38ed14c0e25443502', largura: 1400 },
 };
 
-const token = process.env.FIGMA_TOKEN;
+const token = (process.env.FIGMA_TOKEN ?? '').trim();
 if (!token) { console.error('Defina FIGMA_TOKEN (token pessoal do Figma).'); process.exit(1); }
 
 const r = await fetch(`https://api.figma.com/v1/files/${ARQUIVO}/images`, { headers: { 'X-Figma-Token': token } });
-if (!r.ok) { console.error('Figma respondeu', r.status, await r.text()); process.exit(1); }
+if (!r.ok) { console.error('Figma respondeu', r.status, await r.text(), '| token: começa com figd_?', token.startsWith('figd_'), '| tamanho', token.length); process.exit(1); }
 const urls = (await r.json()).meta?.images ?? {};
 
 await mkdir('public/images', { recursive: true });

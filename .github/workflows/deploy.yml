@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - name: Baixar imagens do Figma (só roda se o secret FIGMA_TOKEN existir)
         if: ${{ env.FIGMA_TOKEN != '' }}
+        continue-on-error: true
         run: npm run imagens
       - name: Build estático
         env:
